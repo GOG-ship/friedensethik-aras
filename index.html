@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aufbrechen, Ankommen, Bleiben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ernst, respektvoll, klar – Schulprojekt, das am Beamer wirkt
+   IDEA: ein Reiseweg in drei Etappen – Aufbrechen, Ankommen, Bleiben – wie Stempel in einem Pass
+   PICTURE: Aras’ Foto als Passseite mit Stempeln, dazu klickbare Karten (Welt + Route)
+   COLOUR and TYPE: Blau = Aufnahmeland, Gelb = Herkunftsland (wie im UNO-Material); Archivo + Source Sans 3
+   LAYOUT: volle Farbbänder, Navigation oben, jede Aufgabe des Arbeitsblatts ein Abschnitt */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1520);--ink:light-dark(#14181f,#eef2f7);--mut:light-dark(#596372,#a3aebd);--panel:light-dark(#eef3fb,#18212f);--line:light-dark(#d5ddea,#2a3547);--blue:light-dark(#1d5fc4,#5b9af2);--blueD:light-dark(#163f86,#1a2c4b);--yel:#f4c430;--land:light-dark(#dfe6f1,#243045);--red:light-dark(#c2410c,#fb8b5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mut)}
+.task{display:inline-block;font-weight:700;font-size:14px;color:var(--blue);margin-bottom:8px}
+.src{font-size:13px;color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (min-width:1100px){body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--blueD);color:#fff}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav a:hover,nav a.on{background:rgba(255,255,255,.16)}
+</style>
+<nav aria-label="Abschnitte"><div class="scroll">
+<a href="#start">Start</a><a href="#zahlen">Zahlen</a><a href="#begriffe">Begriffe</a><a href="#weltkarte">Weltkarte</a><a href="#gruende">Fluchtgründe</a><a href="#aras">Aras</a><a href="#syrien">Syrien</a><a href="#quiz">Quiz</a><a href="#quellen">Quellen</a>
+</div></nav>
+
+<style>
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,76px);font-weight:800;margin-bottom:.35em}
+.hero .kicker{font-weight:700;opacity:.85;margin-bottom:14px}
+.hero p{color:#e6eefc;font-size:clamp(18px,1.7vw,22px)}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.steps a{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px;font-weight:700;min-height:44px}
+.steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yel);color:#14181f;font-size:15px}
+.pass{position:relative;justify-self:center;width:min(100%,400px);background:#f7f4ec;color:#14181f;border-radius:16px;padding:14px 14px 18px;box-shadow:0 24px 50px rgba(0,0,0,.28);transform:rotate(2deg)}
+.pass img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:8px}
+.pass .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-weight:700}
+.pass .cap span{font-weight:400;font-size:13px;color:#5b6370}
+.stamp{position:absolute;font:800 14px/1.1 Archivo,sans-serif;text-transform:none;border:3px solid currentColor;border-radius:10px;padding:6px 10px;text-align:center;background:rgba(247,244,236,.88);opacity:0;animation:stamp .5s ease-out forwards}
+.stamp small{display:block;font:600 11px "Source Sans 3",sans-serif}
+.s1{color:#b7791f;top:18px;left:-22px;transform:rotate(-12deg);animation-delay:.3s}
+.s2{color:#1d5fc4;top:44%;right:-24px;transform:rotate(9deg);animation-delay:.8s}
+.s3{color:#15803d;bottom:58px;left:-18px;transform:rotate(-6deg);animation-delay:1.3s}
+@keyframes stamp{from{opacity:0;scale:1.6}to{opacity:1;scale:1}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.pass{width:min(84%,340px)}.s1{left:-8px}.s2{right:-8px}.s3{left:-8px}}
+</style>
+<header class="band hero" id="start"><div class="wrap">
+  <div>
+    <div class="kicker">Projekt Friedensethik · Infografik zu Krieg, Flucht und Migration</div>
+    <h1>Aufbrechen, Ankommen, Bleiben</h1>
+    <p>Mehr als 100 Millionen Menschen weltweit mussten ihr Zuhause verlassen. Hinter jeder Zahl steht ein Mensch – zum Beispiel Aras, der mit 16 Jahren allein aus Syrien nach Österreich geflohen ist.</p>
+    <div class="steps">
+      <a href="#zahlen"><b>1</b>Menschen auf der Flucht</a>
+      <a href="#aras"><b>2</b>Aras’ Geschichte</a>
+      <a href="#syrien"><b>3</b>Länderinfo Syrien</a>
+    </div>
+  </div>
+  <figure class="pass" style="margin:0">
+    <img src="img/aras.jpg" alt="Aras A., ein Junge im grauen Kapuzenpulli, zeigt lächelnd das Victory-Zeichen">
+    <div class="cap">Aras A. <span>Foto: © privat</span></div>
+    <div class="stamp s1">AUFBRECHEN<small>Syrien</small></div>
+    <div class="stamp s2">ANKOMMEN<small>Wien</small></div>
+    <div class="stamp s3">BLEIBEN<small>als Flüchtling anerkannt</small></div>
+  </figure>
+</div></header>
+
+<style>
+.toggle{display:inline-flex;background:var(--panel);border-radius:12px;padding:4px;gap:4px;margin:6px 0 24px;flex-wrap:wrap}
+.toggle button{border:0;background:none;padding:10px 16px;border-radius:9px;font-weight:700;min-height:44px}
+.toggle button[aria-pressed=true]{background:var(--blue);color:#fff}
+.numgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.big{font:800 clamp(56px,9vw,120px)/1 Archivo,sans-serif;color:var(--blue);white-space:nowrap}
+.big small{font-size:.4em}
+.donut{width:100%;max-width:380px;display:block;margin:0 auto}
+.legend{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center}
+.legend i{width:18px;height:18px;border-radius:5px}
+.legend b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.tile{background:var(--panel);border-radius:16px;padding:20px}
+.tile strong{display:block;font:800 clamp(36px,4vw,52px)/1 Archivo,sans-serif;color:var(--blue);margin-bottom:8px;white-space:nowrap}
+.note{border-left:4px solid var(--yel);padding:4px 0 4px 14px;margin-top:20px;color:var(--mut)}
+@media(max-width:760px){.numgrid,.tiles{grid-template-columns:1fr}}
+</style>
+<section class="band" id="zahlen"><div class="wrap">
+  <span class="task">Aufgabe 1 · Infomaterialien</span>
+  <h2>So viele Menschen sind auf der Flucht</h2>
+  <p class="lead">Wähle aus, welchen Stand du sehen willst. Euer Material zeigt April 2025; der neueste UNHCR-Bericht (Juni 2026) zeigt Ende 2025.</p>
+  <div class="toggle" role="group" aria-label="Datenstand">
+    <button type="button" data-stand="a" aria-pressed="true">April 2025 (Material)</button>
+    <button type="button" data-stand="b" aria-pressed="false">Ende 2025 (neu)</button>
+  </div>
+  <div class="numgrid">
+    <div>
+      <div class="big"><span id="bigNum">122,1</span> <small>Mio.</small></div>
+      <p style="margin-top:10px"><b>Menschen weltweit auf der Flucht</b> – vertrieben durch Verfolgung, Krieg, Gewalt und Menschenrechtsverletzungen.</p>
+      <p id="standText"></p>
+      <ul class="legend" id="legend"></ul>
+    </div>
+    <svg class="donut" viewBox="0 0 200 200" role="img" aria-labelledby="donutT"><title id="donutT">Aufteilung der Menschen auf der Flucht</title><g id="donut" transform="rotate(-90 100 100)"></g><text x="100" y="96" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="22" fill="currentColor" id="donutMid">122,1</text><text x="100" y="116" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">Mio. Menschen</text></svg>
+  </div>
+  <p class="note">Die Teilzahlen ergeben zusammen nicht genau die Gesamtzahl: Sie stammen aus verschiedenen Datenquellen und sind gerundet.</p>
+  <div class="tiles">
+    <div class="tile"><strong>41 %</strong>aller Geflüchteten sind Kinder.<div class="src">Stand 2024</div></div>
+    <div class="tile"><strong>2 von 3</strong>Geflüchteten leben in einem Nachbarland ihrer Heimat – nicht in Europa.<div class="src">67 % (2024) · 65 % (Ende 2025)</div></div>
+    <div class="tile"><strong>7 Mio.</strong>junge Flüchtlinge können nicht zur Schule gehen.<div class="src">Stand 2024</div></div>
+  </div>
+  <p class="src" style="margin-top:14px">Quellen: UNO-Flüchtlingshilfe (Material, nach UNHCR Global Trends 2024); UNHCR Global Trends 2025 (Juni 2026)</p>
+</div></section>
+
+<style>
+.alt{background:var(--panel)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border-radius:16px;border-top:6px solid var(--c,var(--blue));display:flex;flex-direction:column}
+.card>button{border:0;background:none;text-align:left;padding:20px 20px 14px;min-height:44px}
+.card h3{margin:0 0 6px}
+.card .def{color:var(--mut);font-size:16px;margin:0}
+.card .more{padding:0 20px 20px;font-size:16px;display:none}
+.card.open .more{display:block}
+.card .more b{display:block;margin-top:10px}
+.card .hint{font-size:14px;color:var(--blue);font-weight:700;margin-top:10px;display:block}
+.card.open .hint{display:none}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="begriffe"><div class="wrap">
+  <span class="task">Aufgabe 1 · Menschen auf der Flucht</span>
+  <h2>Flucht ist nicht gleich Migration</h2>
+  <p class="lead">Tippe auf eine Karte: Wer ist gemeint, warum verlassen die Menschen ihre Heimat – und welche Rechte haben sie?</p>
+  <div class="cards" id="cards"></div>
+  <p class="src" style="margin-top:14px">Quelle: UNO-Flüchtlingshilfe, „Menschen auf der Flucht“ (eigene Zusammenfassung)</p>
+</div></section>
+
+<style>
+.mapwrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.map svg{width:100%;height:auto;display:block}
+.map path{fill:var(--land);stroke:var(--bg);stroke-width:.5}
+.map path.h{fill:var(--yel);cursor:pointer}
+.map path.a{fill:var(--blue);cursor:pointer}
+.map path.at{fill:var(--blue);fill-opacity:.45;cursor:pointer}
+.map path.sel{stroke:var(--ink);stroke-width:1.6}
+.map path.h:hover,.map path.a:hover,.map path.at:hover{filter:brightness(1.12)}
+.keys{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-weight:600}
+.keys i{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.info{background:var(--panel);border-radius:16px;padding:22px;min-height:240px}
+.info .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.h{background:var(--yel);color:#14181f}.tag.a{background:var(--blue);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:15px;min-height:40px}
+.chips button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.chips button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--d)}
+@media(max-width:860px){.mapwrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="weltkarte"><div class="wrap">
+  <span class="task">Aufgabe 1 · Herkunfts- und Aufnahmeländer</span>
+  <h2>Woher Menschen fliehen – und wo sie Schutz finden</h2>
+  <p class="lead">Die meisten fliehen nur ins Nachbarland. Tippe auf ein farbiges Land.</p>
+  <div class="keys"><span><i style="background:var(--yel)"></i>Herkunftsland</span><span><i style="background:var(--blue)"></i>Aufnahmeland</span></div>
+  <div class="mapwrap">
+    <div class="map" id="worldMap" aria-label="Weltkarte der größten Herkunfts- und Aufnahmeländer"></div>
+    <div class="info" id="info" aria-live="polite"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="src" style="margin-top:14px">Quelle: UNO-Flüchtlingshilfe, Weltkarte „Die größten Herkunfts- und Aufnahmeländer“ (Zahlen: UNHCR Global Trends 2024, Stand Ende 2024 / Mitte 2025)</p>
+</div></section>
+
+<style>
+.reasons{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.rlist{display:grid;gap:12px}
+.r{background:var(--bg);border-radius:14px;padding:16px 18px;border-left:6px solid var(--red)}
+.r h3{font-size:19px;margin-bottom:4px}.r p{margin:0;font-size:16px}
+.photo{margin:0}.photo img{width:100%;display:block;border-radius:14px;aspect-ratio:3/2;object-fit:cover}
+.photo figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.quote{font:600 clamp(22px,2.4vw,30px)/1.25 Archivo,sans-serif;margin:0 0 18px}
+@media(max-width:860px){.reasons{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="gruende"><div class="wrap">
+  <span class="task">Aufgabe 1 · Krieg und Gewalt als Fluchtgrund</span>
+  <h2>Niemand flieht freiwillig</h2>
+  <div class="reasons">
+    <div>
+      <p class="lead">Meist sind es Krieg und Gewalt, die Menschen aus ihrer Heimat treiben. Wer um sein Leben fürchtet, flieht oft überstürzt – ohne Geld, Ausweis oder Abschied.</p>
+      <div class="rlist">
+        <div class="r"><h3>Tod und Gewalt</h3><p>Bombenangriffe und Kämpfe, aber auch gezielte Gewalt gegen Zivilisten: Verschleppung, Hinrichtungen, Zwangsrekrutierung von Jungen und Kindern.</p></div>
+        <div class="r"><h3>Zerstörte Lebensgrundlagen</h3><p>Felder können nicht bestellt werden, Arbeitsplätze verschwinden, Lebensmittel werden knapp und teuer – Armut und Hunger folgen.</p></div>
+        <div class="r"><h3>Zerstörte Infrastruktur</h3><p>Straßen, Strom, Wasser, Schulen und Krankenhäuser werden beschädigt. Medikamente fehlen – wie bei Aras, dessen Krankheit nicht mehr behandelt werden konnte.</p></div>
+        <div class="r" style="border-color:var(--blue)"><h3>Klimakrise verstärkt alles</h3><p>Dürren und Überschwemmungen treffen oft dieselben Regionen, in denen Krieg herrscht. Allein gilt das Klima rechtlich aber nicht als Fluchtgrund.</p></div>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="img/lager-flut.webp" alt="Ein Mann trägt ein Kind durch ein überflutetes Zeltlager">
+      <figcaption>Ein Vater trägt sein Kind durch ein überflutetes Zeltlager. Für viele Geflüchtete ist ein Camp die erste „sichere“ Station. · Bildquelle: bitte ergänzen</figcaption>
+    </figure>
+  </div>
+  <p class="src" style="margin-top:14px">Quelle: UNO-Flüchtlingshilfe, „Krieg und Gewalt als Fluchtgrund“ und „Klimakrise und Flucht“ (eigene Zusammenfassung)</p>
+</div></section>
+
+<style>
+.aras{background:var(--blueD);color:#fff}
+.aras .lead,.aras .src{color:#c9d6ee}.aras .task{color:var(--yel)}
+.agrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.agrid>img{width:100%;border-radius:14px;display:block}
+.facts{width:100%;border-collapse:collapse;font-size:17px}
+.facts th{text-align:left;font-weight:600;color:#c9d6ee;width:42%;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.facts td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-weight:700}
+.facts td em{font-weight:400;color:#c9d6ee}
+.route{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.rmap{background:rgba(255,255,255,.05);border-radius:16px;overflow:hidden}
+.rmap svg{width:100%;height:auto;display:block}
+.rmap path.c{fill:#2a3f66;stroke:#5a76a8;stroke-width:.9}
+.rmap path.sy{fill:var(--yel)}.rmap path.at{fill:#5b9af2}
+#rline{fill:none;stroke:#fff;stroke-width:3.5;stroke-dasharray:10 8}
+.stepper{display:grid;gap:8px}
+.stepper button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;text-align:left;border:0;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;padding:12px 14px;min-height:44px}
+.stepper button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.15);font-size:15px}
+.stepper button span{font-weight:700}
+.stepper button small{display:none;font-size:16px;font-weight:400;color:#dbe5f7;margin-top:4px}
+.stepper button[aria-current=step]{background:#fff;color:#14181f}
+.stepper button[aria-current=step] b{background:var(--yel);color:#14181f}
+.stepper button[aria-current=step] small{display:block;color:#364152}
+.navbtns{display:flex;gap:8px;margin-top:10px}
+.navbtns button{flex:1;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;min-height:44px;font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.box{background:rgba(255,255,255,.07);border-radius:16px;padding:20px}
+.box h3{color:var(--yel)}
+.box p{margin:0 0 .6em;font-size:16px}
+.verdict{margin-top:24px;background:var(--yel);color:#14181f;border-radius:16px;padding:22px 24px}
+.verdict h3{font-size:24px}
+.verdict ul{margin:0;padding-left:20px}
+@media(max-width:900px){.agrid,.route{grid-template-columns:1fr}.three{grid-template-columns:1fr}.agrid>img{max-width:300px}}
+</style>
+<section class="band aras" id="aras"><div class="wrap">
+  <span class="task">Aufgabe 2 · Biografie</span>
+  <h2>Aras A. – mit 16 allein auf der Flucht</h2>
+  <p class="lead">Warum flüchten Menschen? Aras’ Geschichte zeigt es an einem einzelnen Leben.</p>
+  <div class="agrid">
+    <img src="img/aras.jpg" alt="Porträt von Aras A.">
+    <table class="facts">
+      <tr><th>Name</th><td>Aras A.</td></tr>
+      <tr><th>Herkunft</th><td>Kleinstadt in Syrien, nahe der türkischen Grenze · Kurde</td></tr>
+      <tr><th>Warum verließ er sein Land?</th><td>Sein politisches Engagement brachte ihn in Gefahr, und eine seltene Krankheit konnte im Krieg nicht mehr behandelt werden.</td></tr>
+      <tr><th>Wann?</th><td><em>Im Text nicht angegeben</em></td></tr>
+      <tr><th>Wie alt war er?</th><td>16 Jahre</td></tr>
+      <tr><th>Allein oder begleitet?</th><td>Allein, mit Hilfe eines Schleppers. Eltern und jüngerer Bruder blieben in Syrien.</td></tr>
+      <tr><th>Aufgebrochen → angekommen</th><td>Syrien → Österreich (Wien)</td></tr>
+      <tr><th>Flucht oder Migration?</th><td>Flucht – er wurde als Flüchtling anerkannt</td></tr>
+    </table>
+  </div>
+
+  <div class="route">
+    <div class="rmap" id="routeMap" aria-label="Karte von Aras’ Weg von Syrien nach Österreich"></div>
+    <div>
+      <div class="stepper" id="stepper"></div>
+      <div class="navbtns"><button type="button" id="prev">← Zurück</button><button type="button" id="next">Weiter →</button></div>
+    </div>
+  </div>
+  <p class="src" style="margin-top:10px">Der genaue Fluchtweg steht nicht im Text – die gestrichelte Linie zeigt nur Start und Ziel. Der Startpunkt ist ungefähr eingezeichnet.</p>
+
+  <div class="three">
+    <div class="box"><h3>Vor dem Krieg</h3><p>Aras wuchs mit Eltern und Bruder in einem großen Haus auf. Der Vater verdiente mit seinem Land gut, die Mutter arbeitete für eine Hilfsorganisation.</p><p><b>Das zeigt:</b> Nicht nur arme Menschen fliehen. Krieg kann jedes Leben zerstören.</p></div>
+    <div class="box"><h3>Neues Leben</h3><p class="quote" style="font-size:22px">„Ich habe es nicht glauben können – nur zehn Leute.“</p><p>In Syrien saßen 40 Kinder in seiner Klasse. Aras spricht fünf Sprachen: Kurdisch, Arabisch, Englisch, Deutsch und Farsi. Er will die Matura machen und Dolmetscher werden.</p></div>
+    <div class="box"><h3>Was ihm wichtig ist</h3><p><b>Das Hemd</b>, das ihm seine Mutter zum Geburtstag schenkte – eine Erinnerung an die Familie, die er vermisst.</p><p><b>Der Konventionspass</b>, mit dem er nach eigenen Worten „ein Mensch geworden“ ist. Sein Wunsch: eines Tages zurück nach Syrien, zu seiner Familie.</p></div>
+  </div>
+
+  <div class="verdict">
+    <h3>Flucht oder Migration? Flucht.</h3>
+    <ul>
+      <li>Er war in <b>Lebensgefahr</b>: verfolgt wegen seines politischen Engagements und schwer krank ohne Behandlung im Krieg.</li>
+      <li>Er hatte <b>keine echte Wahl</b> – sonst wäre er nicht als 16-Jähriger allein gegangen.</li>
+      <li>Österreich hat ihn <b>offiziell als Flüchtling anerkannt</b> und ihm einen Konventionspass ausgestellt.</li>
+    </ul>
+  </div>
+  <p class="src" style="margin-top:14px">Quelle: Biografie „Aras A.“ aus dem Unterrichtsmaterial (eigene Zusammenfassung); Foto © privat</p>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 24px}
+.tabs button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:84px;top:6px;bottom:6px;width:3px;background:var(--line)}
+.timeline li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:28px;padding:10px 0;position:relative}
+.timeline li::before{content:"";position:absolute;left:79px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--blue)}
+.timeline li.k::before{background:var(--yel);box-shadow:0 0 0 3px var(--ink)}
+.timeline time{font:800 18px/1.3 Archivo,sans-serif;text-align:right;white-space:nowrap}
+.timeline p{margin:0}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--panel);border-radius:14px;padding:16px}
+.stat strong{display:block;font:800 clamp(28px,3vw,40px)/1.05 Archivo,sans-serif;color:var(--blue);white-space:nowrap}
+.stat span{font-size:15px}
+.ask{margin-top:24px;border:3px dashed var(--blue);border-radius:16px;padding:20px 22px}
+.ask h3{color:var(--blue)}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.timeline::before{left:62px}.timeline li{grid-template-columns:50px minmax(0,1fr);gap:24px}.timeline li::before{left:57px}.timeline time{font-size:15px}.stats{grid-template-columns:1fr}}
+</style>
+<section class="band" id="syrien"><div class="wrap">
+  <span class="task">Aufgabe 3 · Länderinformation</span>
+  <h2>Syrien – Aras’ Heimatland</h2>
+  <p class="lead">Von friedlichen Protesten zu fast 14 Jahren Krieg – und einem unsicheren Neuanfang.</p>
+  <div class="tabs" role="tablist" aria-label="Länderinfo Syrien">
+    <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Hintergründe &amp; Verlauf</button>
+    <button role="tab" aria-selected="false" aria-controls="p2" id="t2">Folgen für die Menschen</button>
+    <button role="tab" aria-selected="false" aria-controls="p3" id="t3">Kinder &amp; Familien</button>
+    <button role="tab" aria-selected="false" aria-controls="p4" id="t4">Aktuelle Lage</button>
+  </div>
+
+  <div class="pane on" role="tabpanel" id="p1" aria-labelledby="t1">
+    <ol class="timeline">
+      <li><time>1971</time><p><b>Die Familie Assad übernimmt die Macht.</b> Hafis al-Assad regiert Syrien als Diktator, ab 2000 sein Sohn Baschar al-Assad. Kritik an der Regierung wird hart bestraft.</p></li>
+      <li class="k"><time>2011</time><p><b>Friedliche Proteste</b> im Zuge des „Arabischen Frühlings“: Menschen fordern Freiheit und Reformen. Das Regime lässt auf Demonstrierende schießen – daraus wird ein <b>Bürgerkrieg</b>.</p></li>
+      <li><time>2013</time><p><b>Giftgasangriff</b> bei Damaskus (Ost-Ghuta): Hunderte Menschen sterben.</p></li>
+      <li><time>2014</time><p><b>Der „Islamische Staat“ (IS)</b> erobert große Gebiete. Kurdische Kämpfer im Norden wehren sich – unterstützt von den USA.</p></li>
+      <li><time>2015</time><p><b>Russland greift ein</b> und bombardiert für Assad; auch Iran hilft ihm. Viele Syrer fliehen bis nach Europa.</p></li>
+      <li><time>2016–19</time><p>Assad erobert mit seinen Verbündeten Aleppo und weitere Städte zurück; der IS verliert 2019 sein letztes Gebiet. Der Krieg ist „eingefroren“, aber nicht vorbei.</p></li>
+      <li><time>2023</time><p>Ein schweres <b>Erdbeben</b> trifft den Norden Syriens und die Türkei.</p></li>
+      <li class="k"><time>Dez 2024</time><p><b>Sturz Assads:</b> Am 8. Dezember erobern Rebellen Damaskus, Assad flieht nach Russland. Ahmed al-Scharaa führt eine Übergangsregierung.</p></li>
+      <li><time>2025</time><p>Gewalt gegen religiöse Minderheiten: im März gegen Alawiten an der Küste, im Juli Kämpfe mit Drusen in Suwaida.</p></li>
+      <li><time>Jan 2026</time><p><b>Kämpfe im kurdischen Nordosten</b> zwischen Regierung und den kurdisch geführten SDF. Ein Abkommen Ende Januar beendet die Gewalt – und praktisch die kurdische Selbstverwaltung. <i>Hier stammt Aras’ Familie her.</i></p></li>
+    </ol>
+  </div>
+
+  <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <div class="sgrid">
+      <div>
+        <div class="stats">
+          <div class="stat"><strong>&gt; 300.000</strong><span>Zivilisten getötet (2011–2021, Schätzung der UN)</span></div>
+          <div class="stat"><strong>6 Mio.</strong><span>syrische Flüchtlinge im Ausland (Ende 2024)</span></div>
+          <div class="stat"><strong>7,4 Mio.</strong><span>Binnenvertriebene im eigenen Land (Ende 2024)</span></div>
+          <div class="stat"><strong>15,6 Mio.</strong><span>Menschen brauchen 2026 humanitäre Hilfe</span></div>
+        </div>
+        <p>Jahrelang war Syrien eine der größten Fluchtkrisen der Welt. Häuser, Krankenhäuser, Schulen, Strom- und Wasserleitungen wurden zerstört. Auf einem großen Ölfeld im Osten ist laut Arbeitern rund 95 % der Anlagen kaputt.</p>
+        <p>Viele Familien wurden auseinandergerissen – wie die von Aras: Er lebt in Österreich, Eltern und Bruder sind in Syrien geblieben.</p>
+      </div>
+      <figure class="photo">
+        <img src="img/zerstoerung.webp" alt="Menschen stehen in einer Straße zwischen eingestürzten Häusern und Trümmern">
+        <figcaption>Zerstörte Wohnhäuser nach Angriffen. · Bildquelle: bitte ergänzen</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <div class="sgrid">
+      <div>
+        <div class="stats">
+          <div class="stat"><strong>7,2 Mio.</strong><span>Kinder in Syrien brauchen Hilfe (2026)</span></div>
+          <div class="stat"><strong>97 %</strong><span>der Grundschulkinder gingen <b>vor</b> dem Krieg zur Schule</span></div>
+        </div>
+        <p>Vor 2011 war Syrien in der Bildung ein Vorbild in der Region. Im Krieg konnte zeitweise mehr als die Hälfte der Schulkinder nicht zur Schule gehen; Schulen wurden zerstört oder dienten als Notunterkünfte.</p>
+        <p>Viele Kinder kennen nichts anderes als Krieg. Heute kehren Familien zurück – dadurch sind Schulen, Ärzte und Wasserversorgung überlastet. Gefährlich sind auch <b>Blindgänger und Minen</b>, die überall im Land liegen.</p>
+        <p>Aras war in Syrien ein guter Schüler. Durch die Flucht konnte er weiterlernen – aber ohne seine Familie.</p>
+      </div>
+      <figure class="photo">
+        <img src="img/lager-wasser.webp" alt="Kinder und Erwachsene mit Wasserkanistern in einem Lager">
+        <figcaption>Kinder holen Wasser in einem Lager. · Bildquelle: bitte ergänzen</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="pane" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+    <p class="src" style="margin-bottom:14px">Stand: Dezember 2026</p>
+    <div class="sgrid">
+      <div>
+        <div class="stats">
+          <div class="stat"><strong>1,8 Mio.</strong><span>Flüchtlinge aus Nachbarländern zurückgekehrt (Dez 2024 – Aug 2026)</span></div>
+          <div class="stat"><strong>&gt; 2 Mio.</strong><span>Binnenvertriebene in ihre Heimatorte zurück</span></div>
+          <div class="stat"><strong>≈ 4 Mio.</strong><span>Syrer leben noch als Flüchtlinge in Nachbarländern</span></div>
+          <div class="stat"><strong>≈ 5,5 Mio.</strong><span>Menschen sind im eigenen Land noch vertrieben</span></div>
+        </div>
+      </div>
+      <div>
+        <p><b>Zwei Jahre nach Assads Sturz</b> regiert eine Übergangsregierung unter Präsident al-Scharaa. Es gibt ein neues Parlament, und das Land setzt auf Wiederaufbau und Hilfe aus dem Ausland.</p>
+        <p><b>Aber die Lage ist nicht stabil:</b> Die Provinz Suwaida ist weitgehend außer Kontrolle der Regierung, Terror bleibt eine Gefahr, und die Schweiz rät von jeder Reise nach Syrien ab, weil es weiterhin gefährlich ist.</p>
+        <p><b>Debatte in Deutschland:</b> Die Bundesregierung will Abschiebungen nach Syrien ermöglichen. Damaskus fordert laut Berichten, dass zuerst mehr als 700.000 Menschen im Land ein Dach über dem Kopf bekommen.</p>
+      </div>
+    </div>
+    <div class="ask">
+      <h3>Frage für die Klasse</h3>
+      <p style="margin:0">Aras wünscht sich, eines Tages zurückzukehren. Ist Syrien heute sicher genug dafür? Und darf ein Staat Menschen zur Rückkehr drängen, wenn das Land noch nicht wieder aufgebaut ist?</p>
+    </div>
+  </div>
+  <p class="src" style="margin-top:20px">Quellen: UNHCR, UNICEF, UN-Hochkommissariat für Menschenrechte, bpb, ORF, Security Council Report, EDA Schweiz, Berliner Zeitung/Tagesschau – siehe Quellenverzeichnis</p>
+</div></section>
+
+<style>
+.quiz{display:grid;gap:16px;max-width:860px}
+.q{background:var(--bg);border-radius:16px;padding:20px}
+.q h3{font-size:19px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:44px;font-size:17px}
+.opts button.ok{border-color:#15803d;background:light-dark(#dcfce7,#14351f)}
+.opts button.no{border-color:#b91c1c;background:light-dark(#fee2e2,#3a1717)}
+.fb{margin:10px 0 0;font-size:16px}
+.score{font:800 22px Archivo,sans-serif;margin-top:8px}
+</style>
+<section class="band alt" id="quiz"><div class="wrap">
+  <h2>Quiz für die Klasse</h2>
+  <p class="lead">Was ist hängen geblieben? Tippt eine Antwort an.</p>
+  <div class="quiz" id="quizBox"></div>
+  <div class="score" id="score" aria-live="polite"></div>
+</div></section>
+
+<style>
+.qlist{columns:2 340px;column-gap:40px;font-size:15px;padding-left:20px}
+.qlist li{break-inside:avoid;margin-bottom:8px}
+.qlist a{color:var(--blue);overflow-wrap:anywhere}
+footer{background:var(--blueD);color:#c9d6ee;font-size:14px}
+</style>
+<section class="band" id="quellen"><div class="wrap">
+  <h2>Quellen &amp; Bildnachweise</h2>
+  <ol class="qlist">
+    <li>UNO-Flüchtlingshilfe: Unterrichtsmaterial „Gemeinsam für den Flüchtlingsschutz – Daten, Trends und Hintergründe“, „Krieg und Gewalt als Fluchtgrund“, „Menschen auf der Flucht“, Weltkarte „Die größten Herkunfts- und Aufnahmeländer“ – <a href="https://www.uno-fluechtlingshilfe.de">uno-fluechtlingshilfe.de</a></li>
+    <li>Biografie „Aras A.“ aus dem Unterrichtsmaterial; Foto © privat</li>
+    <li>UNHCR: Global Trends 2025 (Juni 2026) – <a href="https://www.unhcr.org/th/en/figure-at-a-glance">unhcr.org/figure-at-a-glance</a></li>
+    <li>UNRIC: Syrian refugees return home (Stand 31.08.2026) – <a href="https://unric.org/en/syrian-refugees-return-home-humanitarian-crisis/">unric.org</a></li>
+    <li>UNHCR: Salih urges global solidarity as Syria reaches pivotal moment (13.08.2026) – <a href="https://www.unhcr.org/cy/node/1284">unhcr.org</a></li>
+    <li>UNICEF: Syrian Arab Republic Appeal 2026 – <a href="https://www.unicef.org/appeals/syria">unicef.org/appeals/syria</a></li>
+    <li>UNICEF: Executive Director calls for children to be at the heart of Syria's recovery (01.10.2026) – <a href="https://www.unicef.org/syria/press-releases/unicef-executive-director-calls-children-be-heart-syrias-recovery">unicef.org</a></li>
+    <li>UNICEF Ireland: Bildung in Syrien vor 2011 – <a href="https://unicef.ie/?p=6639">unicef.ie</a></li>
+    <li>UN-Hochkommissariat für Menschenrechte (OHCHR): Schätzung ziviler Todesopfer 2011–2021 (Juni 2022)</li>
+    <li>bpb: Abkommen zwischen Regierung und Kurden in Syrien (04.02.2026) – <a href="https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/575096/abkommen-zwischen-regierung-und-kurden-in-syrien/">bpb.de</a></li>
+    <li>ORF: Kurden in Syrien mit ungewisser Zukunft – <a href="https://orf.at/stories/3419650/">orf.at</a></li>
+    <li>Security Council Report: Syria, December 2026 Monthly Forecast – <a href="https://www.securitycouncilreport.org/monthly-forecast/2026-12/syria-98.php">securitycouncilreport.org</a></li>
+    <li>EDA Schweiz: Reisehinweise für Syrien – <a href="https://www.eda.admin.ch/de/reisehinweise-fuer-syrien">eda.admin.ch</a></li>
+    <li>Berliner Zeitung: Abschiebungen nach Syrien – Damaskus hat offenbar Bedingungen (03.12.2026) – <a href="https://www.berliner-zeitung.de/article/abschiebungen-nach-syrien-damaskus-hat-offenbar-bedingungen-10663039">berliner-zeitung.de</a></li>
+    <li>WOZ: Syriens Wirtschaft – Der alte Traum vom schwarzen Gold (03.12.2026) – <a href="https://www.woz.ch/2649/syriens-wirtschaft/der-alte-traum-vom-schwarzen-gold/!4DCVQZZTQ4QA">woz.ch</a></li>
+    <li>Fotos Zeltlager, Wasserstelle, Zerstörung: Bildquelle bitte ergänzen</li>
+    <li>Kartengrundlage: Natural Earth (gemeinfrei)</li>
+  </ol>
+</div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap">Projekt Friedensethik · „Aufbrechen, Ankommen, Bleiben“ · Interaktive Infografik</div></footer>
+
+<script src="karten.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>n.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+/* ---------- Zahlen ---------- */
+const STAND={
+  a:{total:122.1,text:'Stand April 2025. Ende 2024 waren es sogar 123,2 Millionen – ein Jahr zuvor noch rund 2 Millionen weniger.',
+     parts:[['Binnenvertriebene (im eigenen Land)',73.5,'var(--blue)'],['Flüchtlinge (über eine Grenze)',42.7,'var(--yel)'],['Asylsuchende',8.4,'var(--red)']]},
+  b:{total:117.8,text:'Stand Ende 2025. Zum ersten Mal seit zehn Jahren ist die Zahl gesunken – vor allem, weil viele Menschen nach Syrien, Afghanistan und in den Sudan zurückkehrten. Oft unter sehr schwierigen Bedingungen.',
+     parts:[['Binnenvertriebene (im eigenen Land)',68.7,'var(--blue)'],['Flüchtlinge (über eine Grenze)',41.6,'var(--yel)'],['Asylsuchende',9.0,'var(--red)']]}
+};
+let curNum=0;
+function countTo(el,to){
+  if(reduce){el.textContent=fmt(to);curNum=to;return}
+  const from=curNum,t0=performance.now(),d=900;
+  const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3,v=from+(to-from)*e;el.textContent=fmt(v);if(k<1)requestAnimationFrame(step);else curNum=to};
+  requestAnimationFrame(step);
+}
+function showStand(k){
+  const s=STAND[k];
+  $$('.toggle button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stand===k));
+  countTo($('#bigNum'),s.total);
+  $('#donutMid').textContent=fmt(s.total);
+  $('#standText').textContent=s.text;
+  $('#legend').innerHTML=s.parts.map(p=>`<li><i style="background:${p[2]}"></i><span>${p[0]}</span><b>${fmt(p[1])} Mio.</b></li>`).join('');
+  const sum=s.parts.reduce((a,p)=>a+p[1],0),C=2*Math.PI*70;let off=0;
+  $('#donut').innerHTML=s.parts.map(p=>{const len=p[1]/sum*C,gap=1.5;const c=`<circle cx="100" cy="100" r="70" fill="none" stroke="${p[2]}" stroke-width="34" stroke-dasharray="${Math.max(0,len-gap)} ${C}" stroke-dashoffset="${-off}"/>`;off+=len;return c}).join('');
+}
+$$('.toggle button').forEach(b=>b.addEventListener('click',()=>showStand(b.dataset.stand)));
+showStand('a');
+
+/* ---------- Begriffe ---------- */
+const BEGRIFFE=[
+  ['Flüchtlinge','var(--yel)','Sind außerhalb ihres Landes – sie haben mindestens eine internationale Grenze überquert.','Sie mussten gehen, weil ihnen Krieg, Gewalt oder Verfolgung drohten. Ohne Flucht wären sie weiter in Lebensgefahr gewesen.','Sie dürfen nicht in ein Land zurückgeschickt werden, in dem ihnen Gefahr droht. Im Aufnahmeland haben sie ein Recht auf Arbeit, Gesundheitsversorgung und Bildung.'],
+  ['Binnenvertriebene','var(--blue)','Sind noch in ihrem eigenen Land – sie haben keine internationale Grenze überschritten.','Dieselben Gründe wie bei Flüchtlingen: Krieg, Gewalt, Verfolgung. Sie fliehen aber in einen anderen, sichereren Teil ihres Landes.','Für sie ist weiter ihre eigene Regierung zuständig – auch dann, wenn genau diese Regierung sie verfolgt.'],
+  ['Migrant*innen','#15803d','Haben ihr Land verlassen und mindestens eine Grenze überschritten – aber aus anderen Gründen.','Zum Beispiel Armut, Arbeitslosigkeit, Hunger oder Naturkatastrophen. Sie könnten grundsätzlich zurückkehren, ohne direkt in Gefahr zu sein.','Jeder Staat regelt Migration mit eigenen Gesetzen, z. B. Einwanderung zum Arbeiten, Studieren oder Familiennachzug.'],
+  ['Asylsuchende','var(--red)','Sind außerhalb ihres Landes und bitten in einem anderen Staat um Schutz.','Sie sagen, dass ihnen zu Hause Krieg, Gewalt oder Verfolgung drohen – geprüft ist das aber noch nicht.','Asyl zu beantragen ist ein Menschenrecht. In einem Asylverfahren wird geprüft, ob sie als Flüchtling anerkannt werden. Aras wurde anerkannt.']
+];
+$('#cards').innerHTML=BEGRIFFE.map((b,i)=>`<div class="card" style="--c:${b[1]}"><button type="button" aria-expanded="false" aria-controls="m${i}"><h3>${b[0]}</h3><p class="def">${b[2]}</p><span class="hint">Mehr anzeigen +</span></button><div class="more" id="m${i}"><b>Warum?</b>${b[3]}<b>Rechte?</b>${b[4]}</div></div>`).join('');
+$$('.card>button').forEach(btn=>btn.addEventListener('click',()=>{const c=btn.parentElement,o=!c.classList.contains('open');c.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)}));
+
+/* ---------- Weltkarte ---------- */
+const L={
+ '760':['Syrien','h','Nach fast 14 Jahren Krieg wurde Ende 2024 das Assad-Regime gestürzt. Ende 2024 gab es 7,4 Mio. Binnenvertriebene und 6 Mio. Flüchtlinge. Bis Mitte 2025 kehrten über 2 Mio. Menschen zurück.','Aras’ Heimatland'],
+ '804':['Ukraine','h','Seit dem russischen Angriff im Februar 2022 mussten über 9 Mio. Menschen fliehen: 3,7 Mio. innerhalb der Ukraine, 5,1 Mio. in andere Länder.'],
+ '4':['Afghanistan','h','Jahrzehnte voller Unsicherheit, Konflikte und Vertreibung. Zwei Drittel der Menschen brauchen humanitäre Hilfe. Viele Rückkehrer aus Nachbarländern stehen vor dem Nichts.'],
+ '862':['Venezuela','h','Bis Ende 2024 verließen rund 7,9 Mio. Menschen das Land wegen der politischen und wirtschaftlichen Krise.'],
+ '729':['Sudan','h','Seit Kriegsbeginn im April 2023 mussten über 12 Mio. Menschen fliehen – im Land und über die Grenzen. Es herrscht Hunger.'],
+ '728':['Südsudan','h','Anhaltende Konflikte und Hunger. Gleichzeitig kehren viele Südsudanesen wegen des Kriegs im Nachbarland Sudan zurück.'],
+ '180':['DR Kongo','h','Seit Jahrzehnten kämpfen bewaffnete Gruppen im Osten des Landes. Rund 6,2 Mio. Menschen sind im eigenen Land vertrieben.'],
+ '140':['Zentralafrik. Republik','h','Politische Instabilität: Ein Viertel der Bevölkerung ist geflohen, die Hälfte braucht humanitäre Hilfe.'],
+ '706':['Somalia','h','Rund 3,9 Mio. Binnenvertriebene leben in überfüllten Siedlungen, oft ohne Zugang zu Wasser, Gesundheit und Bildung.'],
+ '104':['Myanmar','h','Über eine Million Rohingya sind vor Gewalt geflohen, die meisten nach Bangladesch. Im Land selbst sind Millionen vertrieben.'],
+ '276':['Deutschland','a','Ende 2024 lebten rund 2,7 Mio. Geflüchtete und Schutzsuchende in Deutschland – vor allem wegen des Kriegs in der Ukraine. Viele Syrer kamen 2015/16.'],
+ '616':['Polen','a','Seit Beginn der russischen Invasion sind über 1 Mio. Menschen aus der Ukraine nach Polen geflohen.'],
+ '792':['Türkei','a','Wegen des Syrienkriegs eines der größten Aufnahmeländer der Welt. Von hier kehren derzeit viele Syrer zurück.'],
+ '364':['Iran','a','Jahrzehntelang Heimat für Millionen Menschen aus Afghanistan. Inzwischen wächst der Druck: Bis August 2025 mussten 1,7 Mio. zurück – viele gezwungenermaßen.'],
+ '586':['Pakistan','a','Auch Pakistan nahm jahrzehntelang Millionen Afghanen auf. Der politische Druck steigt, immer mehr müssen das Land verlassen.'],
+ '50':['Bangladesch','a','Bietet fast einer Million Rohingya aus Myanmar Schutz – im größten Flüchtlingscamp der Welt, Kutupalong.'],
+ '800':['Uganda','a','Mit 1,8 Mio. Flüchtlingen das größte Aufnahmeland Afrikas. Die meisten kommen aus dem Südsudan und der DR Kongo.'],
+ '148':['Tschad','a','Eines der ärmsten Länder der Welt – und hat trotzdem über 1,4 Mio. Flüchtlinge aufgenommen, die meisten aus dem Sudan.'],
+ '231':['Äthiopien','a','Durch den Krieg im Sudan steigt die Zahl der Flüchtlinge. Dürren und Überschwemmungen verschärfen die Lage.'],
+ '170':['Kolumbien','a','Beides zugleich: 7,2 Mio. Menschen sind im eigenen Land vertrieben – und Kolumbien hat 2,8 Mio. Flüchtlinge aufgenommen, vor allem aus Venezuela.'],
+ '40':['Österreich','at','Hier ist Aras angekommen: erst am Flughafen Wien, dann in Traiskirchen, heute lebt er in einer Wohngemeinschaft in Wien.','Aras’ Ankunftsland']
+};
+const norm=id=>String(+id);
+const K=window.KARTEN||{world:[],region:[],pts:{}};
+$('#worldMap').innerHTML=`<svg viewBox="0 0 960 480" role="img">${K.world.map(([id,d])=>{const n=norm(id),c=L[n];return `<path d="${d}" data-id="${n}"${c?` class="${c[1]}" tabindex="0" role="button" aria-label="${c[0]}"`:''}/>`}).join('')}</svg>`;
+$('#chips').innerHTML=Object.entries(L).map(([id,c])=>`<button type="button" data-id="${id}" style="--d:${c[1]==='h'?'var(--yel)':'var(--blue)'}" aria-pressed="false">${c[0]}</button>`).join('');
+function pick(id){
+  const c=L[id];if(!c)return;
+  $$('#worldMap path.sel').forEach(p=>p.classList.remove('sel'));
+  const p=$(`#worldMap path[data-id="${id}"]`);if(p){p.classList.add('sel');p.parentNode.appendChild(p)}
+  $$('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  const tag=c[1]==='h'?'<span class="tag h">Herkunftsland</span>':'<span class="tag a">Aufnahmeland</span>';
+  $('#info').innerHTML=`${tag}${c[3]?` <span class="tag" style="border:2px solid currentColor">${c[3]}</span>`:''}<h3>${c[0]}</h3><p style="margin:0">${c[2]}</p>`;
+}
+$('#worldMap').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.id;if(L[id])pick(id)});
+$('#worldMap').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.id){e.preventDefault();pick(e.target.dataset.id)}});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
+pick('760');
+
+/* ---------- Aras’ Route ---------- */
+const P=K.pts;
+const STEPS=[
+ ['Aufbrechen','Kleinstadt in Syrien nahe der türkischen Grenze. Wegen seines politischen Engagements und einer seltenen Krankheit, die im Krieg nicht mehr behandelt werden konnte, muss er weg – so schnell wie möglich.','start'],
+ ['Die Flucht','Die Familie legt Geld zusammen. Mit 16 Jahren flieht Aras allein, mit Hilfe eines Schleppers: erst zu Fuß, schließlich mit dem Flugzeug nach Österreich.','route'],
+ ['Ankommen in Wien','Erste Station ist die Erstaufnahmestelle am Flughafen Wien.','wien'],
+ ['Traiskirchen','Danach kommt er in das Erstaufnahmezentrum Traiskirchen südlich von Wien.','trais'],
+ ['Krankenhaus','Kurz nach der Ankunft wird sein Zustand schlechter. Über einen Monat bleibt er im Krankenhaus.','wien'],
+ ['Bleiben','Er zieht in eine Wohngemeinschaft für minderjährige Geflüchtete in Wien, wo er sich wohlfühlt. Bald wird er als Flüchtling anerkannt und besucht einen Kurs für den Hauptschulabschluss.','wien']
+];
+const s=P.start||[766,416],w=P.wien||[275,126],mx=(s[0]+w[0])/2,my=Math.min(s[1],w[1])-60;
+const curve=`M${s[0]},${s[1]} Q${mx},${my} ${w[0]},${w[1]}`;
+$('#routeMap').innerHTML=`<svg viewBox="0 0 900 560" role="img"><title>Aras’ Weg von Syrien nach Österreich</title>
+${K.region.map(([id,d])=>{const n=norm(id);return `<path class="c${n==='760'?' sy':n==='40'?' at':''}" d="${d}"/>`}).join('')}
+<path id="rline" d="${curve}"/>
+<g font-family="Source Sans 3,sans-serif" font-weight="700" font-size="20" fill="#fff">
+<text x="${s[0]+14}" y="${s[1]+34}">Syrien</text><text x="${w[0]-12}" y="${w[1]-22}" text-anchor="end">Wien</text>
+<text x="${P.ankara?P.ankara[0]-40:550}" y="${P.ankara?P.ankara[1]+8:360}" font-weight="400" font-size="16" fill="#c9d6ee">Türkei</text></g>
+<circle cx="${s[0]}" cy="${s[1]}" r="9" fill="#f4c430" stroke="#14181f" stroke-width="2"/>
+<circle cx="${w[0]}" cy="${w[1]}" r="9" fill="#5b9af2" stroke="#fff" stroke-width="2"/>
+<circle id="dot" r="14" fill="none" stroke="#f4c430" stroke-width="4" cx="${s[0]}" cy="${s[1]}"/>
+</svg>`;
+const line=$('#rline');let len=0;try{len=line.getTotalLength()}catch(e){len=900}
+line.style.strokeDasharray='10 8';
+$('#stepper').innerHTML=STEPS.map((st,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b><div><span>${st[0]}</span><small>${st[1]}</small></div></button>`).join('');
+let cur=0;
+function step(i){
+  cur=Math.max(0,Math.min(STEPS.length-1,i));
+  $$('#stepper button').forEach((b,j)=>b.setAttribute('aria-current',j===cur?'step':'false'));
+  const where=STEPS[cur][2],dot=$('#dot');
+  let pt=where==='start'?s:where==='trais'?(P.trais||w):w;
+  if(where==='route'){const m=line.getPointAtLength?line.getPointAtLength(len*0.5):{x:mx,y:my};pt=[m.x,m.y]}
+  dot.setAttribute('cx',pt[0]);dot.setAttribute('cy',pt[1]);
+  line.style.opacity=cur===0?.35:1;
+  $('#prev').disabled=cur===0;$('#next').disabled=cur===STEPS.length-1;
+}
+$('#stepper').addEventListener('click',e=>{const b=e.target.closest('button');if(b)step(+b.dataset.i)});
+$('#prev').addEventListener('click',()=>step(cur-1));
+$('#next').addEventListener('click',()=>step(cur+1));
+step(0);
+
+/* ---------- Tabs Syrien ---------- */
+const tabs=$$('[role=tab]');
+function tab(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);const p=$('#'+x.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('on',on)})}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>tab(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();tab(n)}})});
+
+/* ---------- Quiz ---------- */
+const QUIZ=[
+ ['Was unterscheidet Flüchtlinge von Binnenvertriebenen?',['Flüchtlinge haben eine internationale Grenze überquert','Binnenvertriebene fliehen nur vor Naturkatastrophen','Es gibt keinen Unterschied'],0,'Binnenvertriebene sind noch im eigenen Land, Flüchtlinge haben mindestens eine Grenze überschritten.'],
+ ['Wie viele Menschen waren Ende 2025 weltweit auf der Flucht?',['Rund 12 Millionen','Rund 118 Millionen','Rund 1 Milliarde'],1,'Laut UNHCR waren es Ende 2025 117,8 Millionen – zum ersten Mal seit zehn Jahren weniger als im Vorjahr.'],
+ ['Wo leben die meisten Geflüchteten?',['In Europa','In den USA','In einem Nachbarland ihrer Heimat'],2,'Rund zwei Drittel bleiben in einem Nachbarland, z. B. Syrer in der Türkei.'],
+ ['Wie alt war Aras, als er nach Österreich kam?',['12','16','21'],1,'Aras war 16 – und ohne seine Familie unterwegs.'],
+ ['Warum ist Aras’ Weg eine Flucht und keine Migration?',['Er wollte in Österreich mehr Geld verdienen','Er war durch Verfolgung und seine unbehandelbare Krankheit in Lebensgefahr','Er wollte Urlaub machen'],1,'Er hatte keine Wahl: Politische Verfolgung und eine Krankheit, die im Krieg nicht behandelt werden konnte, bedrohten sein Leben.'],
+ ['Was geschah am 8. Dezember 2024 in Syrien?',['Der Krieg begann','Das Assad-Regime wurde gestürzt','Syrien trat der EU bei'],1,'Rebellen nahmen Damaskus ein, Baschar al-Assad floh nach Russland.']
+];
+const answered=new Map();
+$('#quizBox').innerHTML=QUIZ.map((q,i)=>`<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join('');
+$('#quizBox').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const qi=+b.dataset.q,oi=+b.dataset.o,q=QUIZ[qi];if(answered.has(qi))return;
+  answered.set(qi,oi===q[2]);
+  $$(`[data-q="${qi}"]`).forEach(x=>{const k=+x.dataset.o;if(k===q[2])x.classList.add('ok');else if(k===oi)x.classList.add('no')});
+  $('#fb'+qi).textContent=(oi===q[2]?'Richtig! ':'Nicht ganz. ')+q[3];
+  if(answered.size===QUIZ.length){const r=[...answered.values()].filter(Boolean).length;$('#score').textContent=`${r} von ${QUIZ.length} richtig`}
+});
+
+/* ---------- Navigation markieren ---------- */
+const links=$$('nav a');
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('header[id],section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
